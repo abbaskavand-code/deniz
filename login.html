@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DENIZ | ورود مدیریت</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+font-family:'Vazirmatn',sans-serif;
+
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:linear-gradient(135deg,#020617,#071a2c,#0b2745);
+
+overflow:hidden;
+
+}
+
+.background{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+overflow:hidden;
+
+z-index:-1;
+
+}
+
+.background span{
+
+position:absolute;
+
+display:block;
+
+width:25px;
+
+height:25px;
+
+background:#00c8ff33;
+
+border-radius:50%;
+
+animation:move 20s linear infinite;
+
+}
+
+@keyframes move{
+
+0%{
+
+transform:translateY(100vh) scale(0);
+
+}
+
+100%{
+
+transform:translateY(-100vh) scale(2);
+
+}
+
+}
+
+.login-box{
+
+width:430px;
+
+padding:40px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+border-radius:25px;
+
+border:1px solid rgba(255,255,255,.15);
+
+box-shadow:0 0 40px rgba(0,200,255,.35);
+
+text-align:center;
+
+}
+
+.logo{
+
+width:90px;
+
+margin-bottom:15px;
+
+}
+
+h1{
+
+color:#00c8ff;
+
+margin-bottom:10px;
+
+font-size:35px;
+
+}
+
+p{
+
+color:#ddd;
+
+margin-bottom:30px;
+
+}
+
+.input-box{
+
+margin-bottom:20px;
+
+position:relative;
+
+}
+
+.input-box input{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+outline:none;
+
+border-radius:12px;
+
+background:#122238;
+
+color:white;
+
+font-size:17px;
+
+}
+
+.input-box i{
+
+position:absolute;
+
+left:15px;
+
+top:17px;
+
+cursor:pointer;
+
+color:#00c8ff;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+background:#00c8ff;
+
+border:none;
+
+border-radius:12px;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 0 20px #00c8ff;
+
+}
+
+.back{
+
+display:inline-block;
+
+margin-top:20px;
+
+color:#00c8ff;
+
+text-decoration:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="background">
+
+<span style="left:10%;animation-delay:0s;"></span>
+
+<span style="left:25%;animation-delay:2s;"></span>
+
+<span style="left:40%;animation-delay:5s;"></span>
+
+<span style="left:60%;animation-delay:7s;"></span>
+
+<span style="left:80%;animation-delay:10s;"></span>
+
+<span style="left:90%;animation-delay:12s;"></span>
+
+</div>
+
+<div class="login-box">
+
+<img src="images/logo.png" class="logo">
+
+<h1>DENIZ</h1>
+
+<p>ورود به پنل مدیریت</p>
+
+<form id="loginForm">
+
+<div class="input-box">
+
+<input type="text" id="username" placeholder="نام کاربری">
+
+</div>
+
+<div class="input-box">
+
+<input type="password" id="password" placeholder="رمز عبور">
+
+<i id="showPass">👁</i>
+
+</div>
+
+<button type="submit">
+
+ورود
+
+</button>
+
+</form>
+
+<a href="index.html" class="back">
+
+بازگشت به سایت
+
+</a>
+
+</div>
+<script>
+
+/*==========================
+    SHOW / HIDE PASSWORD
+==========================*/
+
+const password=document.getElementById("password");
+
+const showPass=document.getElementById("showPass");
+
+showPass.onclick=function(){
+
+if(password.type==="password"){
+
+password.type="text";
+
+showPass.innerHTML="🙈";
+
+}else{
+
+password.type="password";
+
+showPass.innerHTML="👁";
+
+}
+
+};
+
+/*==========================
+        LOGIN
+==========================*/
+
+const form=document.getElementById("loginForm");
+
+form.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const username=document.getElementById("username").value.trim();
+
+const pass=document.getElementById("password").value.trim();
+
+/* اطلاعات ورود مدیر */
+
+const adminUser="deniz";
+
+const adminPass="123456";
+
+if(username===adminUser && pass===adminPass){
+
+document.querySelector(".login-box").style.transform="scale(.9)";
+
+document.querySelector(".login-box").style.opacity="0";
+
+setTimeout(function(){
+
+window.location.href="admin.html";
+
+},800);
+
+}else{
+
+alert("نام کاربری یا رمز عبور اشتباه است.");
+
+}
+
+});
+
+/*==========================
+    ENTER KEY EFFECT
+==========================*/
+
+document.addEventListener("keydown",function(e){
+
+if(e.key==="Enter"){
+
+form.requestSubmit();
+
+}
+
+});
+
+/*==========================
+    INPUT EFFECT
+==========================*/
+
+const inputs=document.querySelectorAll("input");
+
+inputs.forEach(input=>{
+
+input.addEventListener("focus",()=>{
+
+input.style.boxShadow="0 0 20px #00c8ff";
+
+});
+
+input.addEventListener("blur",()=>{
+
+input.style.boxShadow="none";
+
+});
+
+});
+
+</script>
+<script>
+
+/*==========================
+      PAGE LOADER EFFECT
+==========================*/
+
+window.addEventListener("load",()=>{
+
+document.body.style.opacity="0";
+
+setTimeout(()=>{
+
+document.body.style.transition="opacity .8s";
+
+document.body.style.opacity="1";
+
+},100);
+
+});
+
+/*==========================
+    DISABLE RIGHT CLICK
+==========================*/
+
+document.addEventListener("contextmenu",function(e){
+
+e.preventDefault();
+
+});
+
+/*==========================
+    BLOCK F12
+==========================*/
+
+document.addEventListener("keydown",function(e){
+
+if(e.key==="F12"){
+
+e.preventDefault();
+
+}
+
+if(e.ctrlKey && e.shiftKey && e.key==="I"){
+
+e.preventDefault();
+
+}
+
+if(e.ctrlKey && e.shiftKey && e.key==="J"){
+
+e.preventDefault();
+
+}
+
+if(e.ctrlKey && e.key==="U"){
+
+e.preventDefault();
+
+}
+
+});
+
+/*==========================
+    CONSOLE MESSAGE
+==========================*/
+
+console.clear();
+
+console.log("%cDENIZ ADMIN PANEL","font-size:30px;color:#00c8ff;font-weight:bold;");
+
+console.log("%cAuthorized Access Only","font-size:16px;color:white;");
+
+</script>
+
+</body>
+
+</html>
